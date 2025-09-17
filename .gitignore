@@ -1,0 +1,14 @@
+# Node
+node_modules/
+npm-debug.log*
+dist/
+# Env
+.env
+.env.*
+!.env.example
+# SO
+.DS_Store
+Thumbs.db
+# n8n (local self-hosted)
+.n8n/
+n8n.sqlite*

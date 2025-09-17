@@ -1,0 +1,468 @@
+{
+  "name": "Ahora si serio",
+  "nodes": [
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ce160e71-aa0c-42bc-a997-7aa86abc1826",
+              "name": "name",
+              "value": "={{ $json.name }}",
+              "type": "string"
+            },
+            {
+              "id": "0c5080a8-b11e-4987-b584-cb6c8272f53a",
+              "name": "property_area_responsable",
+              "value": "={{ $json.property_area_responsable }}",
+              "type": "string"
+            },
+            {
+              "id": "4d8f4bb8-45cd-4e45-ba7b-046204418dbe",
+              "name": "property_persona_responsable",
+              "value": "={{ $json.property_persona_responsable }}",
+              "type": "array"
+            },
+            {
+              "id": "0ab39182-7bd8-4fb1-ad64-43da85f95abf",
+              "name": "property_proyecto",
+              "value": "={{ $json.property_proyecto }}",
+              "type": "string"
+            },
+            {
+              "id": "1efe19ec-2f32-4ac0-b281-b372c645379d",
+              "name": "property_estado",
+              "value": "={{ $json.property_estado }}",
+              "type": "string"
+            },
+            {
+              "id": "584fbb1e-0f10-4105-9f1c-3fe5bdf0653a",
+              "name": "property_fecha_de_entrega.start",
+              "value": "={{ $json.property_fecha_de_entrega.start }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        592,
+        0
+      ],
+      "id": "8db6bd00-290a-4ec9-a268-014c7164bd4c",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "getAll",
+        "databaseId": {
+          "__rl": true,
+          "value": "259d267f-b32c-800f-ae0e-d8e158031fd7",
+          "mode": "list",
+          "cachedResultName": "Tareas de equipo - Agosto",
+          "cachedResultUrl": "https://www.notion.so/259d267fb32c800fae0ed8e158031fd7"
+        },
+        "returnAll": true,
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "key": "Estado|status",
+              "condition": "does_not_equal",
+              "statusValue": "Listo"
+            },
+            {
+              "key": "Fecha de entrega|date",
+              "condition": "equals",
+              "date": "={{ $now.toISODate() }}\n"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [
+        368,
+        0
+      ],
+      "id": "cae7e27d-8386-4173-a7cd-e775f96bbfa3",
+      "name": "Hoy ",
+      "credentials": {
+        "notionApi": {
+          "id": "0iP1JSiK7f2R18Rb",
+          "name": "notion-tareas-equipo"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "getAll",
+        "databaseId": {
+          "__rl": true,
+          "value": "259d267f-b32c-800f-ae0e-d8e158031fd7",
+          "mode": "list",
+          "cachedResultName": "Tareas de equipo - Agosto",
+          "cachedResultUrl": "https://www.notion.so/259d267fb32c800fae0ed8e158031fd7"
+        },
+        "returnAll": true,
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "key": "Estado|status",
+              "condition": "does_not_equal",
+              "statusValue": "Listo"
+            },
+            {
+              "key": "Fecha de entrega|date",
+              "condition": "before",
+              "date": "={{ $now.toISODate() }}\n"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [
+        368,
+        192
+      ],
+      "id": "172d2221-5a75-4078-aff7-1ffb3b2b4f9e",
+      "name": "Atrasados",
+      "credentials": {
+        "notionApi": {
+          "id": "0iP1JSiK7f2R18Rb",
+          "name": "notion-tareas-equipo"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ce160e71-aa0c-42bc-a997-7aa86abc1826",
+              "name": "name",
+              "value": "={{ $json.name }}",
+              "type": "string"
+            },
+            {
+              "id": "0c5080a8-b11e-4987-b584-cb6c8272f53a",
+              "name": "property_area_responsable",
+              "value": "={{ $json.property_area_responsable }}",
+              "type": "string"
+            },
+            {
+              "id": "4d8f4bb8-45cd-4e45-ba7b-046204418dbe",
+              "name": "property_persona_responsable",
+              "value": "={{ $json.property_persona_responsable }}",
+              "type": "array"
+            },
+            {
+              "id": "0ab39182-7bd8-4fb1-ad64-43da85f95abf",
+              "name": "property_proyecto",
+              "value": "={{ $json.property_proyecto }}",
+              "type": "string"
+            },
+            {
+              "id": "1efe19ec-2f32-4ac0-b281-b372c645379d",
+              "name": "property_estado",
+              "value": "={{ $json.property_estado }}",
+              "type": "string"
+            },
+            {
+              "id": "584fbb1e-0f10-4105-9f1c-3fe5bdf0653a",
+              "name": "property_fecha_de_entrega.start",
+              "value": "={{ $json.property_fecha_de_entrega.start }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        592,
+        192
+      ],
+      "id": "d0994a67-0a9b-441f-9a42-6c4f50f2530f",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ===== Header \"Tareas de hoy\" + bloques por responsable (código con code-blocks) =====\nconst groups = new Map();\nfor (const {json:j} of items) {\n  const resp = Array.isArray(j.property_persona_responsable)\n    ? (j.property_persona_responsable[0] || 'Sin responsable')\n    : (j.property_persona_responsable || 'Sin responsable');\n\n  const nombre = j.name || '(sin nombre)';\n  const estado = j.property_estado || '—';\n  const fecha  = j.property_fecha_de_entrega?.start || '—';\n  const area   = j.property_area_responsable || '—';\n  const proy   = j.property_proyecto || '—';\n\n  const line = `• ${nombre} — ${estado} — ${fecha} — Area: ${area} — Proyecto: ${proy}`;\n  if (!groups.has(resp)) groups.set(resp, []);\n  groups.get(resp).push(line);\n}\n\n// Ordenar por responsable (opcional)\nconst ordered = [...groups.entries()].sort((a,b)=>a[0].localeCompare(b[0]));\n\n// ---- Mensaje 1: Header resumen ----\nconst today = new Date().toISOString().slice(0,10);\nconst total = items.length;\nconst porResp = ordered.map(([r,arr]) => `${r}: ${arr.length}`).join(' | ');\nconst header = `**🚀 Tareas de hoy — ${today}**\\nTotal: ${total} · Responsables: ${ordered.length}\\n${porResp ? porResp : ''}`;\n\nconst msgs = [{ json: { text: header } }];\n\n// ---- Mensajes 2..N: Bloques por responsable (tu formato con ``` ) ----\nfor (const [resp, lines] of ordered) {\n  const blockTitle = `\\n${resp}\\n`;\n  const start = '```';\n  const end   = '```';\n\n  // split si supera ~1900 chars\n  let buf = start + blockTitle;\n  for (const ln of lines) {\n    if ((buf + ln + '\\n' + end).length > 1900) {\n      buf += end;\n      msgs.push({ json: { text: buf } });\n      buf = start + blockTitle;\n    }\n    buf += ln + '\\n';\n  }\n  buf += end;\n  msgs.push({ json: { text: buf } });\n}\n\nreturn msgs;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        816,
+        0
+      ],
+      "id": "a69cafce-cfe0-41ff-8ec3-9f02a1a4220e",
+      "name": "Construye texto"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ===== Header \"Tareas atrasadas\" + bloques por responsable (code-blocks) =====\nconst groups = new Map();\nfor (const {json:j} of items) {\n  const resp = Array.isArray(j.property_persona_responsable)\n    ? (j.property_persona_responsable[0] || 'Sin responsable')\n    : (j.property_persona_responsable || 'Sin responsable');\n\n  const nombre = j.name || '(sin nombre)';\n  const estado = j.property_estado || '—';\n  const fecha  = j.property_fecha_de_entrega?.start || '—';\n  const area   = j.property_area_responsable || '—';\n  const proy   = j.property_proyecto || '—';\n\n  const line = `• ${nombre} — ${estado} — ${fecha} — Area: ${area} — Proyecto: ${proy}`;\n  if (!groups.has(resp)) groups.set(resp, []);\n  groups.get(resp).push(line);\n}\n\n// Ordenar por responsable\nconst ordered = [...groups.entries()].sort((a,b)=>a[0].localeCompare(b[0]));\n\n// Header (atrasadas)\nconst today = new Date().toISOString().slice(0,10);\nconst total = items.length;\nif (total === 0) return [{ json: { text: '✅ No hay tareas atrasadas.' } }];\n\nconst porResp = ordered.map(([r,arr]) => `${r}: ${arr.length}`).join(' | ');\nconst header = `**⚠️ Tareas atrasadas — ${today}**\\nTotal: ${total} · Responsables: ${ordered.length}\\n${porResp || ''}`;\n\nconst msgs = [{ json: { text: header } }];\n\n// Bloques por responsable (``` )\nfor (const [resp, lines] of ordered) {\n  const blockTitle = `\\n${resp}\\n`;\n  const start = '```', end = '```';\n\n  let buf = start + blockTitle;\n  for (const ln of lines) {\n    if ((buf + ln + '\\n' + end).length > 1900) {\n      buf += end;\n      msgs.push({ json: { text: buf } });\n      buf = start + blockTitle;\n    }\n    buf += ln + '\\n';\n  }\n  buf += end;\n  msgs.push({ json: { text: buf } });\n}\n\nreturn msgs;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        816,
+        192
+      ],
+      "id": "26cb3b19-b06d-4edb-9743-f1a9b77af02a",
+      "name": "Construye texto2"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "discord-tareas",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -80,
+        96
+      ],
+      "id": "a005b989-daaa-4a3f-80ec-e0bc0031b382",
+      "name": "Webhook",
+      "webhookId": "1e4e06a6-3d60-4e0c-b5f9-dc4ab046be37"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1264,
+        96
+      ],
+      "id": "17c8aa4d-a0b0-4df8-b434-7c0a250e84f6",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "57806f8c-425e-4224-9a2b-d8cdb24a52f9",
+              "name": "content",
+              "value": "={{$input.all().map(i => i.json.text).join('\\n\\n')}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1040,
+        0
+      ],
+      "id": "1a9d6dcc-c93d-493a-b859-58f2f0be464a",
+      "name": "Edit Fields2"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "57bbcb8e-3b16-4052-b6cb-d9274edfcf22",
+              "leftValue": "={{ ($json.body?.modo ?? '').toString().trim().toLowerCase() }}",
+              "rightValue": "hoy",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        144,
+        96
+      ],
+      "id": "b25b3d54-b2e5-4088-aad6-2016f8e17887",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "57806f8c-425e-4224-9a2b-d8cdb24a52f9",
+              "name": "content",
+              "value": "={{$input.all().map(i => i.json.text).join('\\n\\n')}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1040,
+        192
+      ],
+      "id": "1d9438de-82b6-4faa-b9f2-5be4aa719aea",
+      "name": "Edit Fields3"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Hoy ": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Atrasados": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Construye texto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Construye texto": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Construye texto2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Construye texto2": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Hoy ",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Atrasados",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields3": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "f6b79727-eaf5-4772-b1a8-ba3b02eebce0",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3a9e5ba55c7a7d974a3ef965384605dcf473b2802f173e4086ed0cf4c5d748cf"
+  },
+  "id": "ViZys7lExZXQ7uKr",
+  "tags": []
+}
